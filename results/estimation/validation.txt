@@ -1,0 +1,5 @@
+rho=0 vs ordinary binomial (600 paths) 8.526512829121202e-14
+256 vs 512 nodes at fitted rho below 0.9 (adaptive above) 5.477847116175383e-05
+adaptive integration vs quadrature (selected paths including largest estimate) 2.9448680685106865e-05
+numerical normal MLE vs closed form (40 samples) 4.330416830677919e-09
+PASS
