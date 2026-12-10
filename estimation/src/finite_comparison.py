@@ -2,17 +2,18 @@
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from scipy.special import ndtr, ndtri, roots_hermitenorm, logsumexp, xlogy, xlog1py
+from scipy.special import ndtri, roots_hermitenorm, logsumexp, log_ndtr
 from scipy.optimize import brentq
 from moment_methods import second_moment, imm, qbe
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "results/comparison"
 
-def count_mle(k, n, p):
+def count_mle(k, n, p, order=512):
     """Plug-in PD, grid likelihood; binomial coefficients cancel across rho."""
-    grid = np.linspace(0, .95, 191)
-    z, w = roots_hermitenorm(256)
+    grid = np.linspace(0, .99, 199)
+    z, w = roots_hermitenorm(order)
+    z, w = z[w > 0], w[w > 0]
     logw = np.log(w / np.sqrt(2*np.pi))
     result = np.full(len(k), np.nan)
     for pi in np.unique(p[(p > 0) & (p < 1)]):
@@ -20,10 +21,10 @@ def count_mle(k, n, p):
         counts = k[idx]
         values = np.unique(counts)
         hist = (counts[:,:,None] == values).sum(axis=1)
-        q = ndtr((ndtri(pi) - np.sqrt(grid[:,None])*z)/np.sqrt(1-grid[:,None]))
+        a = (ndtri(pi) - np.sqrt(grid[:,None])*z)/np.sqrt(1-grid[:,None])
         log_prob = logsumexp(logw[None,None,:] +
-            xlogy(values[None,:,None], q[:,None,:]) +
-            xlog1py(n-values[None,:,None], -q[:,None,:]), axis=2)
+            values[None,:,None]*log_ndtr(a[:,None,:]) +
+            (n-values[None,:,None])*log_ndtr(-a[:,None,:]), axis=2)
         result[idx] = grid[np.argmax(hist @ log_prob.T, axis=1)]
     return result
 

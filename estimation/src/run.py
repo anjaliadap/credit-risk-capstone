@@ -22,7 +22,7 @@ for path in sorted((ROOT/'data/chains').glob('*.npy')):
     r=df.rho_hat
     good=df[df.success]
     rows.append(dict(portfolio=port,rho_true=true,mean_rho=r.mean(),sd_rho=r.std(ddof=1),mean_score=good.score.mean(),mean_observed_information=good.observed_information.mean(),mean_model_se=good.se.mean(),rmse=np.sqrt(np.mean((r-true)**2)),mc_se=r.std(ddof=1)/np.sqrt(len(r)),success_ratio=df.success.mean(),boundary_count=(df.status=='boundary').sum(),n=len(r)))
-    fig,ax=plt.subplots(figsize=(9,5));grid=np.linspace(0,.8,121)
+    fig,ax=plt.subplots(figsize=(9,5));grid=np.linspace(0,max(.8,max(a["rho_hat"] for a in rr[:10])),121)
     for i in range(10):
         N,k,p=d[i].T; vals=np.array([loglik(N,k,p,z) for z in grid]); a=rr[i]; ax.plot(grid,vals-a['loglik'],label=f"{i+1}: rho={a['rho_hat']:.3f}")
     ax.axvline(true,color='black',ls='--',label='True rho');ax.set(xlabel='Asset correlation',ylabel='Log likelihood minus maximum',title=f'{port}, true rho={true:.2f} — first 10 datasets');ax.legend(ncol=2,fontsize=8);fig.tight_layout();fig.savefig(out/f'Q2_{port}_{true:.2f}.png',dpi=170);plt.close(fig)

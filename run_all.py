@@ -25,6 +25,7 @@ def main():
     run("estimation/src/tables.py")
     run("estimation/src/compare_methods.py")
     run("estimation/src/finite_comparison.py")
+    run("audit/assignment_tables.py")
 
 if __name__ == "__main__":
     main()

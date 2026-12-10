@@ -37,9 +37,12 @@ python run_all.py --validate-only
 - [Presentation tables](results/estimation/Presentation_tables.md)
 - [Q4.2 MLE summary](results/estimation/Q42_MLE_summary.csv)
 - [Q4.1 and Q4.2 comparison tables](results/comparison/Presentation_tables.md)
+- [Assignment-format tables (actual N and lecture benchmark)](results/comparison/Assignment_tables.md)
 - [Comparison methodology](docs/estimator_comparison.md)
 - [Finite-obligor comparison](results/comparison/Q42_finite_obligors.csv)
 - [Simulation validation](results/validation_simulation/validation_report.md)
+- [Independent triple-check report](results/comparison/independent_audit.md)
+- [Assignment compliance and conclusions](docs/assignment_audit.md)
 
 ## Methodology and scope
 
