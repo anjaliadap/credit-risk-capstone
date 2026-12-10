@@ -1,0 +1,1 @@
+PASS: independent bivariate CDF checks; DMM moment residuals; parameter bounds; MLE/IMM equality; all 16 pre-existing MLE summary rows reproduced.

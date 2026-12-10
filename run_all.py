@@ -23,6 +23,8 @@ def main():
         run("estimation/src/run.py")
     run("estimation/src/validate.py")
     run("estimation/src/tables.py")
+    run("estimation/src/compare_methods.py")
+    run("estimation/src/finite_comparison.py")
 
 if __name__ == "__main__":
     main()
